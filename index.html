@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Varanasi Movie Countdown</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+        body {
+            min-height:100vh;
+            background: url('https://media.cinemaexpress.com/cinemaexpress%2F2025-11-15%2Fd8qs06xf%2Fmaheshbabu.jfif') no-repeat center center/cover;
+            display:flex;
+            justify-content:center;
+            align-items:flex-start;
+            color:#ffd700;
+            position:relative;
+            overflow:auto;
+            flex-direction:column;
+            padding:20px;
+        }
+        body::before {
+            content:"";
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.65);
+            top:0; left:0;
+            z-index:0;
+        }
+        .container, .details {
+            position:relative;
+            z-index:1;
+            text-align:center;
+            background:rgba(0,0,0,0.5);
+            padding:40px 30px;
+            border-radius:20px;
+            box-shadow:0 0 30px #ffd700;
+            max-width:800px;
+            width:100%;
+            margin-bottom:30px;
+        }
+        h1 {font-size:48px;margin-bottom:20px;text-shadow:0 0 10px #ffd700,0 0 20px #ff8c00;}
+        h2 {font-size:24px;margin-bottom:30px;color:#ffb84d;}
+        h3 {font-size:28px;margin-bottom:15px;text-shadow:0 0 10px #ffd700;}
+        .timer {display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:30px;}
+        .time-box {background:rgba(255,255,255,0.1);padding:20px 25px;border-radius:15px;min-width:90px;animation:glow 1.5s infinite alternate;}
+        .time-box span {font-size:36px;font-weight:bold;color:#ffd700;text-shadow:0 0 10px #ffd700,0 0 20px #ff8c00;display:block;transition: transform 0.3s ease;}
+        .time-box span:hover {transform:scale(1.2);}
+        .label {font-size:14px;margin-top:5px;text-transform:uppercase;letter-spacing:1px;color:#ffcc66;}
+        @keyframes glow {0% {box-shadow:0 0 10px #ffd700;} 100% {box-shadow:0 0 30px #ff8c00;}}
+        @media(max-width:600px){
+            h1{font-size:32px;} h2{font-size:18px;} h3{font-size:22px;} 
+            .time-box span{font-size:28px;} 
+            .container, .details{padding:30px;}
+        }
+
+        .crew-list {
+            list-style:none;
+            font-size:20px;
+            color:#ffcc66;
+            text-align:left;
+            padding-left:0;
+        }
+        .crew-list li {margin:8px 0;}
+    </style>
+</head>
+<body>
+
+<!-- Countdown Section -->
+<div class="container">
+    <h1>🎬 Varanasi Movie Countdown</h1>
+    <h2>Release Date: 7 April 2027</h2>
+    <div class="timer" id="countdown">
+        <div class="time-box"><span id="days">0</span><div class="label">Days</div></div>
+        <div class="time-box"><span id="hours">0</span><div class="label">Hours</div></div>
+        <div class="time-box"><span id="minutes">0</span><div class="label">Minutes</div></div>
+        <div class="time-box"><span id="seconds">0</span><div class="label">Seconds</div></div>
+    </div>
+</div>
+
+<!-- Cast & Crew Section -->
+<div class="details">
+    <h3>🎭 Cast & Crew</h3>
+    <ul class="crew-list">
+        <li><strong>Director:</strong> S.S. Rajamouli</li>
+        <li><strong>Lead Actors:</strong> Mahesh Babu (Rudhra), Priyanka Chopra Jonas (Mandakini), Prithviraj Sukumaran (Kumbha)</li>
+        <li><strong>Supporting Cast:</strong> Prakash Raj</li>
+        <li><strong>Writer:</strong> V. Vijayendra Prasad</li>
+        <li><strong>Music Director:</strong> M.M. Keeravani</li>
+        <li><strong>Producers:</strong> K.L. Narayana, S.S. Karthikeya</li>
+    </ul>
+</div>
+
+<!-- Background Shiva/Rudra Music -->
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Countdown Script -->
+<script>
+    const destinationDate = new Date("April 7, 2027 00:00:00").getTime();
+    const timer = setInterval(function(){
+        const now = new Date().getTime();
+        const distance = destinationDate - now;
+        const days = Math.floor(distance/(1000*60*60*24));
+        const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+        const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+        const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+        document.getElementById("days").innerHTML=days;
+        document.getElementById("hours").innerHTML=hours;
+        document.getElementById("minutes").innerHTML=minutes;
+        document.getElementById("seconds").innerHTML=seconds;
+
+        if(distance<0){
+            clearInterval(timer);
+            document.getElementById("countdown").innerHTML="🎉 Movie Released!";
+        }
+    },1000);
+</script>
+
+</body>
+</html>
